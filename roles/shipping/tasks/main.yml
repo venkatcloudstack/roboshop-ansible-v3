@@ -1,0 +1,38 @@
+- name: app setup
+  import_role:
+    name: common
+    tasks_from: app-setup
+- name: java setup
+  import_role:
+    name: common
+    tasks_from: java
+- name: systemd setup
+  import_role:
+    name: common
+    tasks_from: systemd-setup
+- name: install mysql
+  package:
+    name: mysql
+    state: present
+- name: Install Python dependencies
+  ansible.builtin.pip:
+    name: PyMySQL
+    executable: pip3.9
+
+- name: load mysql
+  community.mysql.mysql_db:
+    name: all
+    state: import
+    login_host: "{{ MYSQL_HOST }}"
+    login_user: "{{ mysql_login_user }}"
+    login_password: "{{ mysql_root_password }}" 
+    target: "{{ item }}"
+  loop:
+  - /app/db/schema.sql
+  - /app/db/app-user.sql
+  - /app/db/master-data.sql
+
+- name: app restart
+  import_role:
+    name: common
+    tasks_from: app-restart

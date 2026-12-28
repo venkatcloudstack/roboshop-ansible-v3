@@ -1,0 +1,41 @@
+  - name: application setup
+    import_role:
+      name: common
+      tasks_from: app-setup
+  - name: nodejs setup
+    import_role:
+      name: common
+      tasks_from: nodejs
+  - name: systemd setup
+    import_role:
+      name: common
+      tasks_from: systemd-setup
+  - name: copy mongodb repo
+    copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+  - name: install mongodb client
+    package:
+      name: mongodb-mongosh
+      state: present
+  - name: Check if the catalogue schema already exists
+    shell:  mongosh --host "{{ M0NGODB_HOST }}"
+        --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
+    register: db_check
+    tags:
+    - mongodb
+  # - name: print the output
+  #   debug:
+  #     msg: "{{ db_check }}"
+  #   tags:
+  #   - mongodb
+  - name: Load the master data
+    ansible.builtin.shell: "mongosh --host {{ M0NGODB_HOST }} < /app/db/master-data.js"
+    when: db_check.stdout | trim == "-1"
+    tags:
+    - mongodb
+
+  - name: app restart
+    import_role:
+      name: common
+      tasks_from: app-restart

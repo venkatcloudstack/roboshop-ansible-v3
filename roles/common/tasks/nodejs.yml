@@ -1,0 +1,10 @@
+  - name: enable nodejs:20
+    command: dnf module enable nodejs:20 -y
+  - name: install nodejs server
+    package:
+      name: nodejs
+      state: present
+  - name: Install Node.js dependencies
+    community.general.npm:
+      path: /app
+      state: present

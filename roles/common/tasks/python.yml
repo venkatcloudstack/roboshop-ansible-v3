@@ -1,0 +1,13 @@
+  - name: install python packages
+    package:
+      name: "{{ item }}"
+      state: present
+    loop:
+    - python3
+    - gcc
+    - python3-devel
+
+  - name: Install python dependencies
+    ansible.builtin.pip:
+      requirements: /app/requirements.txt
+      executable: pip3

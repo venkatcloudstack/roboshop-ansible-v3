@@ -1,0 +1,6 @@
+- name: demo role
+  debug:
+    msg: "hi from common tasks"  
+- name: import from common task
+  import_role:
+    name: common
