@@ -1,12 +1,12 @@
 MONGODB_HOST: mongodb-{{ env }}.venkatcloudstack.shop
 REDIS_HOST: redis-{{ env }}.venkatcloudstack.shop
-CATALOGUE_HOST: catalogue-{{ env }}.venkatcloudstack.shop
-MYSQL_HOST: mysql-{{ env }}.venkatcloudstack.shop
-CART_HOST: cart-{{ env }}.venkatcloudstack.shop
-USER_HOST: user-{{ env }}.venkatcloudstack.shop
 RABBITMQ_HOST: rabbitmq-{{ env }}.venkatcloudstack.shop
-SHIPPING_HOST: shipping-{{ env }}.venkatcloudstack.shop
-PAYMENT_HOST: payment-{{ env }}.venkatcloudstack.shop
+MYSQL_HOST: mysql-{{ env }}.venkatcloudstack.shop
+CATALOGUE_HOST: catalogue.backend-alb-{{ env }}.venkatcloudstack.shop
+CART_HOST: cart.backend-alb-{{ env }}.venkatcloudstack.shop
+USER_HOST: user.backend-alb-{{ env }}.venkatcloudstack.shop
+SHIPPING_HOST: shipping.backend-alb-{{ env }}.venkatcloudstack.shop
+PAYMENT_HOST: payment.backend-alb-{{ env }}.venkatcloudstack.shop
 
 mysql_root_password: RoboShop@1
 
