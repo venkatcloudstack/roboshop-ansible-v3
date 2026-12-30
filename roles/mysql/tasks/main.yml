@@ -14,5 +14,14 @@
       name: mysqld  
       state: started
       enabled: true
+  - name: install boto3 and botocore
+    pip:
+       name:
+          - boto3
+          - botocore
+    state: present
+    executable: pip3
+
+       
   - name: setup root password
     command: mysql_secure_installation --set-root-pass "{{ mysql_root_password }}"
